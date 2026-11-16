@@ -1,0 +1,64 @@
+{
+  "selected_config": {
+    "universe": "portfolio8",
+    "target": "raw",
+    "features": "csrank",
+    "momentum": false,
+    "hidden": [
+      32,
+      16
+    ],
+    "alpha": 3.0,
+    "lr": 0.001,
+    "batch": 256,
+    "max_epochs": 150,
+    "patience": 12
+  },
+  "selected_family": "8 stocks / raw target",
+  "selection_rule": "Step1 val MSE within family; Step2 val mean weekly rank IC on 8 portfolio stocks",
+  "final_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "best_epochs_per_seed": [
+    10,
+    29,
+    18,
+    8,
+    24,
+    5,
+    5,
+    16,
+    11,
+    5
+  ],
+  "train_rows": 2496,
+  "feature_scaler_mean": {
+    "ret_1w": 0.3920514791666666,
+    "ret_4w": 1.6071690452724359,
+    "vol_8w": 3.4682122720352564,
+    "nifty_ret_1w": 0.2777354903846154,
+    "volume_ratio_8w": 1.007153750801282
+  },
+  "feature_scaler_std": {
+    "ret_1w": 3.796081775254792,
+    "ret_4w": 7.471462621355314,
+    "vol_8w": 1.611295423870005,
+    "nifty_ret_1w": 2.376130588908516,
+    "volume_ratio_8w": 0.4045467309211696
+  },
+  "label_winsor_limits_pct": [
+    -9.30312405,
+    11.219341800000002
+  ],
+  "refit_epochs": 10,
+  "runtime_sec": 524.0
+}

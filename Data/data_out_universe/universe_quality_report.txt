@@ -1,0 +1,185 @@
+UNIVERSE DATA QUALITY REPORT   (source=csv, as-of=2026-10-09)
+Universe: Nifty 50 membership around Jan 2017 (start of training) - avoids survivorship bias.
+Prices: Yahoo Finance auto-adjusted (splits + dividends). Weekly: last close of week (Fri label).
+
+ACC.NS          daily rows= 2683  first=2015-12-01  last=2026-10-09
+ADANIPORTS.NS   daily rows= 2683  first=2015-12-01  last=2026-10-09
+AMBUJACEM.NS    daily rows= 2683  first=2015-12-01  last=2026-10-09
+ASIANPAINT.NS   daily rows= 2683  first=2015-12-01  last=2026-10-09
+AUROPHARMA.NS   daily rows= 2682  first=2015-12-01  last=2026-10-09
+AXISBANK.NS     daily rows= 2683  first=2015-12-01  last=2026-10-09
+BAJAJ-AUTO.NS   daily rows= 2683  first=2015-12-01  last=2026-10-09
+BANKBARODA.NS   daily rows= 2683  first=2015-12-01  last=2026-10-09
+BHARTIARTL.NS   daily rows= 2683  first=2015-12-01  last=2026-10-09
+INDUSTOWER.NS   daily rows= 2683  first=2015-12-01  last=2026-10-09
+BHEL.NS         daily rows= 2683  first=2015-12-01  last=2026-10-09
+BOSCHLTD.NS     daily rows= 2683  first=2015-12-01  last=2026-10-09
+BPCL.NS         daily rows= 2683  first=2015-12-01  last=2026-10-09
+CIPLA.NS        daily rows= 2683  first=2015-12-01  last=2026-10-09
+COALINDIA.NS    daily rows= 2683  first=2015-12-01  last=2026-10-09
+DRREDDY.NS      daily rows= 2683  first=2015-12-01  last=2026-10-09
+EICHERMOT.NS    daily rows= 2683  first=2015-12-01  last=2026-10-09
+GAIL.NS         daily rows= 2683  first=2015-12-01  last=2026-10-09
+GRASIM.NS       daily rows= 2683  first=2015-12-01  last=2026-10-09
+HCLTECH.NS      daily rows= 2683  first=2015-12-01  last=2026-10-09
+HDFC.NS         UNAVAILABLE (FileNotFoundError) - excluded
+HDFCBANK.NS     daily rows= 2683  first=2015-12-01  last=2026-10-09
+HEROMOTOCO.NS   daily rows= 2683  first=2015-12-01  last=2026-10-09
+HINDALCO.NS     daily rows= 2683  first=2015-12-01  last=2026-10-09
+HINDUNILVR.NS   daily rows= 2683  first=2015-12-01  last=2026-10-09
+ICICIBANK.NS    daily rows= 2683  first=2015-12-01  last=2026-10-09
+IDEA.NS         daily rows= 2683  first=2015-12-01  last=2026-10-09
+INDUSINDBK.NS   daily rows= 2683  first=2015-12-01  last=2026-10-09
+INFY.NS         daily rows= 2683  first=2015-12-01  last=2026-10-09
+ITC.NS          daily rows= 2683  first=2015-12-01  last=2026-10-09
+KOTAKBANK.NS    daily rows= 2683  first=2015-12-01  last=2026-10-09
+LT.NS           daily rows= 2683  first=2015-12-01  last=2026-10-09
+LUPIN.NS        daily rows= 2683  first=2015-12-01  last=2026-10-09
+M&M.NS          daily rows= 2683  first=2015-12-01  last=2026-10-09
+MARUTI.NS       daily rows= 2683  first=2015-12-01  last=2026-10-09
+NTPC.NS         daily rows= 2683  first=2015-12-01  last=2026-10-09
+ONGC.NS         daily rows= 2683  first=2015-12-01  last=2026-10-09
+POWERGRID.NS    daily rows= 2683  first=2015-12-01  last=2026-10-09
+RELIANCE.NS     daily rows= 2683  first=2015-12-01  last=2026-10-09
+SBIN.NS         daily rows= 2683  first=2015-12-01  last=2026-10-09
+SUNPHARMA.NS    daily rows= 2683  first=2015-12-01  last=2026-10-09
+TMPV.NS         daily rows= 2683  first=2015-12-01  last=2026-10-09
+TATAMTRDVR.NS   UNAVAILABLE (FileNotFoundError) - excluded
+TATAPOWER.NS    daily rows= 2683  first=2015-12-01  last=2026-10-09
+TATASTEEL.NS    daily rows= 2683  first=2015-12-01  last=2026-10-09
+TCS.NS          daily rows= 2683  first=2015-12-01  last=2026-10-09
+TECHM.NS        daily rows= 2683  first=2015-12-01  last=2026-10-09
+ULTRACEMCO.NS   daily rows= 2683  first=2015-12-01  last=2026-10-09
+WIPRO.NS        daily rows= 2683  first=2015-12-01  last=2026-10-09
+YESBANK.NS      daily rows= 2683  first=2015-12-01  last=2026-10-09
+ZEEL.NS         daily rows= 2683  first=2015-12-01  last=2026-10-09
+^NSEI           daily rows= 2676  first=2015-12-01  last=2026-10-09
+
+Missing-week handling (price carried forward max 1 week, volume set to 0 for those weeks):
+  ACC.NS          filled=  0   still_missing_after_fill=  0
+  ADANIPORTS.NS   filled=  0   still_missing_after_fill=  0
+  AMBUJACEM.NS    filled=  0   still_missing_after_fill=  0
+  ASIANPAINT.NS   filled=  0   still_missing_after_fill=  0
+  AUROPHARMA.NS   filled=  0   still_missing_after_fill=  0
+  AXISBANK.NS     filled=  0   still_missing_after_fill=  0
+  BAJAJ-AUTO.NS   filled=  0   still_missing_after_fill=  0
+  BANKBARODA.NS   filled=  0   still_missing_after_fill=  0
+  BHARTIARTL.NS   filled=  0   still_missing_after_fill=  0
+  INDUSTOWER.NS   filled=  0   still_missing_after_fill=  0
+  BHEL.NS         filled=  0   still_missing_after_fill=  0
+  BOSCHLTD.NS     filled=  0   still_missing_after_fill=  0
+  BPCL.NS         filled=  0   still_missing_after_fill=  0
+  CIPLA.NS        filled=  0   still_missing_after_fill=  0
+  COALINDIA.NS    filled=  0   still_missing_after_fill=  0
+  DRREDDY.NS      filled=  0   still_missing_after_fill=  0
+  EICHERMOT.NS    filled=  0   still_missing_after_fill=  0
+  GAIL.NS         filled=  0   still_missing_after_fill=  0
+  GRASIM.NS       filled=  0   still_missing_after_fill=  0
+  HCLTECH.NS      filled=  0   still_missing_after_fill=  0
+  HDFCBANK.NS     filled=  0   still_missing_after_fill=  0
+  HEROMOTOCO.NS   filled=  0   still_missing_after_fill=  0
+  HINDALCO.NS     filled=  0   still_missing_after_fill=  0
+  HINDUNILVR.NS   filled=  0   still_missing_after_fill=  0
+  ICICIBANK.NS    filled=  0   still_missing_after_fill=  0
+  IDEA.NS         filled=  0   still_missing_after_fill=  0
+  INDUSINDBK.NS   filled=  0   still_missing_after_fill=  0
+  INFY.NS         filled=  0   still_missing_after_fill=  0
+  ITC.NS          filled=  0   still_missing_after_fill=  0
+  KOTAKBANK.NS    filled=  0   still_missing_after_fill=  0
+  LT.NS           filled=  0   still_missing_after_fill=  0
+  LUPIN.NS        filled=  0   still_missing_after_fill=  0
+  M&M.NS          filled=  0   still_missing_after_fill=  0
+  MARUTI.NS       filled=  0   still_missing_after_fill=  0
+  NTPC.NS         filled=  0   still_missing_after_fill=  0
+  ONGC.NS         filled=  0   still_missing_after_fill=  0
+  POWERGRID.NS    filled=  0   still_missing_after_fill=  0
+  RELIANCE.NS     filled=  0   still_missing_after_fill=  0
+  SBIN.NS         filled=  0   still_missing_after_fill=  0
+  SUNPHARMA.NS    filled=  0   still_missing_after_fill=  0
+  TMPV.NS         filled=  0   still_missing_after_fill=  0
+  TATAPOWER.NS    filled=  0   still_missing_after_fill=  0
+  TATASTEEL.NS    filled=  0   still_missing_after_fill=  0
+  TCS.NS          filled=  0   still_missing_after_fill=  0
+  TECHM.NS        filled=  0   still_missing_after_fill=  0
+  ULTRACEMCO.NS   filled=  0   still_missing_after_fill=  0
+  WIPRO.NS        filled=  0   still_missing_after_fill=  0
+  YESBANK.NS      filled=  0   still_missing_after_fill=  0
+  ZEEL.NS         filled=  0   still_missing_after_fill=  0
+  ^NSEI           filled=  0   still_missing_after_fill=  0
+
+Rows in project window: 24892;  dropped (missing feature/target): 0;  kept: 24892
+
+Weeks with |return| > 25% (flagged, NOT changed - check manually):
+  2017-02-03 IDEA.NS: +40.3%
+  2017-10-27 BANKBARODA.NS: +29.3%
+  2017-10-27 SBIN.NS: +28.1%
+  2018-09-21 YESBANK.NS: -29.9%
+  2018-10-05 BPCL.NS: -29.1%
+  2019-01-25 ZEEL.NS: -27.7%
+  2019-02-15 YESBANK.NS: +25.1%
+  2019-05-03 YESBANK.NS: -25.8%
+  2019-08-02 IDEA.NS: -31.4%
+  2019-08-23 YESBANK.NS: -25.4%
+  2019-10-18 BHEL.NS: +26.2%
+  2019-10-18 YESBANK.NS: +29.8%
+  2019-10-25 IDEA.NS: -35.9%
+  2019-11-01 TMPV.NS: +38.0%
+  2019-11-01 YESBANK.NS: +27.7%
+  2019-11-01 ZEEL.NS: +29.1%
+  2019-11-22 IDEA.NS: +79.5%
+  2020-01-17 IDEA.NS: -26.2%
+  2020-01-24 IDEA.NS: +34.4%
+  2020-02-14 IDEA.NS: -35.2%
+  2020-02-21 IDEA.NS: +29.4%
+  2020-03-06 YESBANK.NS: -53.3%
+  2020-03-13 IDEA.NS: +69.7%
+  2020-03-13 ONGC.NS: -25.5%
+  2020-03-13 YESBANK.NS: +58.2%
+  2020-03-20 INDUSTOWER.NS: -34.8%
+  2020-03-20 IDEA.NS: -38.4%
+  2020-03-20 INDUSINDBK.NS: -45.2%
+  2020-03-20 YESBANK.NS: +79.5%
+  2020-03-27 YESBANK.NS: -42.5%
+  2020-04-10 AXISBANK.NS: +29.1%
+  2020-04-10 CIPLA.NS: +29.0%
+  2020-04-10 HEROMOTOCO.NS: +25.8%
+  2020-04-10 INDUSINDBK.NS: +26.2%
+  2020-04-10 M&M.NS: +35.9%
+  2020-04-10 MARUTI.NS: +32.8%
+  2020-05-01 HINDALCO.NS: +25.6%
+  2020-05-01 TMPV.NS: +25.7%
+  2020-06-05 IDEA.NS: +60.3%
+  2020-06-05 TMPV.NS: +27.3%
+  2020-06-12 INDUSINDBK.NS: +25.1%
+  2020-07-24 YESBANK.NS: -31.1%
+  2020-08-28 INDUSINDBK.NS: +29.6%
+  2020-11-06 INDUSINDBK.NS: +26.1%
+  2020-12-11 YESBANK.NS: +26.7%
+  2021-01-15 TMPV.NS: +31.4%
+  2021-02-05 SBIN.NS: +39.3%
+  2021-09-17 IDEA.NS: +32.7%
+  2021-09-17 ZEEL.NS: +39.6%
+  2021-10-15 TMPV.NS: +29.9%
+  2021-10-15 TATAPOWER.NS: +25.9%
+  2021-12-03 IDEA.NS: +33.2%
+  2023-01-27 AMBUJACEM.NS: -26.5%
+  2023-09-01 BHEL.NS: +29.4%
+  2023-11-03 IDEA.NS: +26.1%
+  2024-01-26 ZEEL.NS: -30.6%
+  2024-02-09 YESBANK.NS: +32.5%
+  2024-11-29 IDEA.NS: +25.3%
+  2025-03-14 INDUSINDBK.NS: -28.2%
+  2025-10-17 TMPV.NS: -41.6%
+
+Unadjusted corporate actions (rows touching the event week removed):
+  TMPV.NS 2025-10-17: Tata Motors demerger: close 655.31 on 13-Oct-2025 -> 392.20 on 14-Oct-2025. Rows removed: 9
+
+Rows per split:
+  split
+  train    15337
+  val       5096
+  test      4450
+Stocks used: 49  (portfolio stocks: 8)
+Unavailable: HDFC.NS, TATAMTRDVR.NS
+
+Consistency with Data\data_out\model_dataset.csv: rows matched 4064/4064, max abs diff 9.69e-05 -> PASS

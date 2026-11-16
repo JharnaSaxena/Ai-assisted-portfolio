@@ -33,8 +33,8 @@ A decision made at the end of week *t* may use only information available at wee
 | --- | --- | --- | --- |
 | A – Research \& Methodology | Literature review (Gu, Kelly \& Xiu 2020), research question, stock list | Methodology, stock list | \[ \] |
 | **B – Data** | Weekly NSE dataset, features, target, splits, scaler | `Data/data_out/` files | **\[x\] built and audited** · pending: Team A sign-off on stock list |
-| C – Traditional models | Equal weight, Mean-Variance, common optimizer function | Optimizer + weights | \[ \] |
-| D – Neural network | Feedforward net, MAE/RMSE vs 52-week-average benchmark | Predicted returns | \[ \] |
+| C – Traditional models | Equal weight, Mean-Variance, common optimizer function | Optimizer + weights | **\[x\] built** (`team_c/`, see `TEAM_C_README.md`) |
+| D – Neural network | Feedforward net, MAE/RMSE vs 52-week-average benchmark | Predicted returns | **\[x\] built** (`team_d/`, see `docs/neural_network.md`) |
 | E – AI portfolio, back-test, presentation | Combines C and D, weekly back-test, results, report, demo | Results, final report | \[ \] |
 
 Team members: `[A: names]` · `[B: names]` · `[C: names]` · `[D: names]` · `[E: names]`
@@ -59,8 +59,12 @@ Ai-assisted-portfolio/
 │       ├── summary_stats_weekly_return.csv
 │       ├── data_quality_report.txt
 │       └── eda_*.png
-├── optimizer/                     # Team C (planned)
-├── nn/                            # Team D (planned)
+├── src/build_universe.py          # Team D: 49-stock training universe (Nifty 50 as of Jan 2017)
+├── Data/data_raw_universe/        # cached daily prices for the universe
+├── Data/data_out_universe/        # universe_dataset.csv, quality report, scaler
+├── team_c/                        # Team C: equal weight, mean-variance, optimize_portfolio()
+├── team_d/                        # Team D: neural network (nn_pipeline.py, run_team_d.py, outputs/)
+├── tests/                         # pytest: optimizer, leakage and metric checks
 ├── backtest/                      # Team E (planned)
 └── report/                        # literature review, final report, reflections
 ```
@@ -75,7 +79,13 @@ pip install pandas numpy matplotlib yfinance        # add scipy / torch / scikit
 
 python src/build_dataset.py --selftest             # must print three PASS lines
 python src/build_dataset.py --raw-dir Data/data_raw --out-dir Data/data_out   # builds Data/data_out
+
+python src/build_universe.py --source csv          # 49-stock NN training universe (drop --source csv to re-download)
+python -m team_d.run_team_d                        # Stage 4: search, select on validation, train, evaluate (~9 min)
+python -m pytest -q tests                          # all checks
 ```
+
+Or install everything at once: `pip install -r requirements.txt`.
 
 - The data is **frozen at 2026-10-09** (`--asof`), so every teammate gets the same file.
 - The daily CSVs already in `Data/data_raw/` are the cache from that run, so the command above works **offline**. Add `--refresh` to re-download from Yahoo, or `--source csv` to force the cached files and skip `yfinance` entirely.

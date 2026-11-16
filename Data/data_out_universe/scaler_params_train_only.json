@@ -1,0 +1,32 @@
+{
+  "fit_on": "train rows only",
+  "train_period": [
+    "2017-01-01",
+    "2022-12-31"
+  ],
+  "n_train_rows": 15337,
+  "features": {
+    "ret_1w": {
+      "mean": 0.2871211649759781,
+      "std": 5.010334416332515
+    },
+    "ret_4w": {
+      "mean": 1.1500558532637954,
+      "std": 9.989389820305286
+    },
+    "vol_8w": {
+      "mean": 4.232962315476308,
+      "std": 2.693177603102496
+    },
+    "nifty_ret_1w": {
+      "mean": 0.28220384076171956,
+      "std": 2.373644383377933
+    },
+    "volume_ratio_8w": {
+      "mean": 1.0123149263969906,
+      "std": 0.43868140339738965
+    }
+  },
+  "note": "z = (x - mean) / std. Target is NOT scaled here; Team D decides about the target.",
+  "universe": "Nifty 50 (Jan 2017 membership), train rows only"
+}
