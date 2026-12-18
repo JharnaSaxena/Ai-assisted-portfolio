@@ -1,0 +1,44 @@
+{
+  "split": "val",
+  "weeks": 104,
+  "first_decision_week": "2023-01-06",
+  "last_decision_week": "2024-12-27",
+  "settings": {
+    "lookback_weeks": 52,
+    "risk_aversion": 5.0,
+    "max_weight": 0.3,
+    "risk_free_annual": 0.065,
+    "transaction_costs": "none"
+  },
+  "constraints_hold_every_week": {
+    "EqualWeight": true,
+    "TraditionalMV": true,
+    "AIAssistedMV": true
+  },
+  "refit_sensitivity_sharpe": null,
+  "sanity_checks": [
+    {
+      "check": "AI-MV fed the 52-week mean equals Traditional MV",
+      "passed": true,
+      "detail": "max weight difference 3.02e-15"
+    },
+    {
+      "check": "A constant shift in every prediction leaves weights unchanged (so NN bias does not matter, only ranking)",
+      "passed": true,
+      "detail": "max weight difference 4.77e-15"
+    },
+    {
+      "check": "Perfect-foresight predictions beat Traditional MV by a wide margin (proves predictions reach the weights)",
+      "passed": true,
+      "detail": "oracle Sharpe 9.31 vs Traditional MV 1.38"
+    }
+  ],
+  "placebo_shuffled_predictions": {
+    "real_sharpe": 1.473190399492904,
+    "placebo_mean": 1.0776669736917615,
+    "placebo_p05": 0.5550094015571352,
+    "placebo_p95": 1.6103290373873027,
+    "share_placebo_ge_real": 0.11,
+    "n_draws": 200
+  }
+}

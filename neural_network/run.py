@@ -2,9 +2,9 @@
 Team D - Stage 4 runner: hyper-parameter search, validation-only model selection, final
 ensemble, evaluation against the 52-week historical-mean benchmark, outputs for Team E.
 
-Run from the project root (after src/build_dataset.py and src/build_universe.py):
-    python -m team_d.run_team_d            # full run (~10-15 min on a laptop CPU)
-    python -m team_d.run_team_d --quick    # small grid, for a smoke test
+Run from the project root (after data_pipeline/build_dataset.py and data_pipeline/build_universe.py):
+    python -m neural_network.run            # full run (~10-15 min on a laptop CPU)
+    python -m neural_network.run --quick    # small grid, for a smoke test
 
 PRE-REGISTERED SELECTION RULE (fixed before looking at the test period)
 -----------------------------------------------------------------------
@@ -74,7 +74,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--universe", default="Data/data_out_universe/universe_dataset.csv")
     ap.add_argument("--universe-returns", default="Data/data_out_universe/universe_weekly_returns_pct.csv")
-    ap.add_argument("--out-dir", default="team_d/outputs")
+    ap.add_argument("--out-dir", default="neural_network/outputs")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--search-seeds", type=int, default=3)
     ap.add_argument("--final-seeds", type=int, default=10)

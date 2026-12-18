@@ -2,12 +2,12 @@
 Run Team C's two traditional portfolio models on Team B's dataset.
 
 Run from the project root:
-    python -m team_c.run_team_c
+    python -m traditional_models.run
 
 Or specify a returns CSV:
-    python -m team_c.run_team_c --returns Data/data_out/weekly_returns_pct.csv
+    python -m traditional_models.run --returns Data/data_out/weekly_returns_pct.csv
 
-This creates output files in team_c/outputs/.
+This creates output files in traditional_models/outputs/.
 The printed performance figures are in-sample training diagnostics only,
 not final out-of-sample backtest results.
 """
@@ -28,7 +28,7 @@ def main():
     parser = argparse.ArgumentParser(description="Run Team C traditional portfolio models.")
     parser.add_argument(
         "--returns",
-        default="weekly_returns_pct.csv",
+        default="Data/data_out/weekly_returns_pct.csv",
         help="Path to Team B weekly_returns_pct.csv",
     )
     parser.add_argument(
@@ -45,7 +45,7 @@ def main():
     )
     parser.add_argument(
         "--output-dir",
-        default="team_c/outputs",
+        default="traditional_models/outputs",
         help="Directory for generated result files.",
     )
     args = parser.parse_args()

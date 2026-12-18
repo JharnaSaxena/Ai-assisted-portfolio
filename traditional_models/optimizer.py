@@ -64,8 +64,13 @@ def optimize_portfolio(
         portfolio_variance = float(weights @ cov @ weights)
         return -(expected_portfolio_return - risk_aversion * portfolio_variance)
 
+    def gradient(weights):
+        # Exact gradient of the objective; much faster than finite differences.
+        return -(mu - 2.0 * risk_aversion * (cov @ weights))
+
     constraints = [
-        {"type": "eq", "fun": lambda weights: float(np.sum(weights) - 1.0)}
+        {"type": "eq", "fun": lambda weights: float(np.sum(weights) - 1.0),
+         "jac": lambda weights: np.ones_like(weights)}
     ]
     bounds = [(0.0, float(max_weight))] * n_assets
 
@@ -73,6 +78,7 @@ def optimize_portfolio(
         objective,
         x0,
         method="SLSQP",
+        jac=gradient,
         bounds=bounds,
         constraints=constraints,
         options={"maxiter": 2000, "ftol": 1e-12},

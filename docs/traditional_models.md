@@ -1,4 +1,4 @@
-# Team C — Traditional Portfolio Models and Optimization
+# Stage 3 – Traditional portfolio models and the shared optimizer (Team C)
 
 ## Purpose
 Team C delivers the two traditional portfolio models in the project plan:
@@ -11,18 +11,18 @@ Team E can supply neural-network predicted returns to the same optimizer.
 ## Project structure
 ```text
 project-root/
-├── weekly_returns_pct.csv
-├── team_c/
+├── Data/data_out/weekly_returns_pct.csv   # Team B input
+├── traditional_models/
 │   ├── __init__.py
 │   ├── constants.py
 │   ├── data_utils.py
 │   ├── equal_weight.py
 │   ├── mean_variance.py
 │   ├── optimizer.py
-│   ├── run_team_c.py
+│   ├── run.py
 │   └── outputs/                 # generated when the runner executes
 └── tests/
-    └── test_team_c.py
+    └── test_traditional_models.py
 ```
 
 ## Setup
@@ -36,32 +36,32 @@ python -m pip install -r requirements.txt
 ```
 
 ## Run from the project root
-Put Team B's `weekly_returns_pct.csv` in the project root, then run:
+The runner reads Team B's `Data/data_out/weekly_returns_pct.csv` by default:
 ```bash
-python -m team_c.run_team_c
+python -m traditional_models.run
 ```
 
-If the CSV is elsewhere:
+To use a different CSV:
 ```bash
-python -m team_c.run_team_c --returns "Data/data_out/weekly_returns_pct.csv"
+python -m traditional_models.run --returns "Data/data_out/weekly_returns_pct.csv"
 ```
 
 Optional settings:
 ```bash
-python -m team_c.run_team_c --risk-aversion 5 --max-weight 0.30
+python -m traditional_models.run --risk-aversion 5 --max-weight 0.30
 ```
 
 Generated files:
-- `team_c/outputs/portfolio_weights.csv`
-- `team_c/outputs/historical_expected_returns.csv`
-- `team_c/outputs/training_covariance_matrix.csv`
-- `team_c/outputs/training_diagnostics.csv`
+- `traditional_models/outputs/portfolio_weights.csv`
+- `traditional_models/outputs/historical_expected_returns.csv`
+- `traditional_models/outputs/training_covariance_matrix.csv`
+- `traditional_models/outputs/training_diagnostics.csv`
 
 ## Data conventions
 Team B's `weekly_returns_pct.csv` columns are:
 `week_ending`, eight stock tickers, and `^NSEI`.
 
-The eight portfolio stocks are defined in `team_c/constants.py`. NIFTY50 (`^NSEI`)
+The eight portfolio stocks are defined in `traditional_models/constants.py`. NIFTY50 (`^NSEI`)
 is deliberately excluded from portfolio holdings and can be used separately as
 a market benchmark.
 
@@ -101,7 +101,7 @@ The numerical solver is SciPy SLSQP.
 
 ## Reusable interface for Team E
 ```python
-from team_c.optimizer import optimize_portfolio
+from traditional_models.optimizer import optimize_portfolio
 
 result = optimize_portfolio(
     expected_returns=predicted_returns,  # length-N DECIMAL weekly predictions
@@ -139,7 +139,7 @@ Important integration requirements:
   estimators. These estimates can be noisy.
 
 ## Important evaluation caveats
-- `run_team_c.py` uses 2017–2022 training data to estimate model inputs.
+- `run.py` uses 2017–2022 training data to estimate model inputs.
 - Its training-period performance output is an in-sample sanity check only.
   It is NOT an out-of-sample backtest and must not be presented as proof that
   one strategy is superior.
@@ -155,3 +155,43 @@ Important integration requirements:
 Team B's quality report flags a +32.8% MARUTI.NS weekly return on 2020-04-10.
 Check the adjusted prices and source data with Team B, document the outcome,
 and do not silently delete or winsorize the observation.
+
+## Handoff to Team E
+
+### What Team C is handing over
+- Equal Weight allocation function.
+- Mean–Variance allocation function.
+- Shared constrained optimizer that Team E can reuse.
+- CSV outputs from the training-period model run.
+
+### Exact Team E call
+```python
+from traditional_models.optimizer import optimize_portfolio
+
+result = optimize_portfolio(
+    expected_returns=nn_predicted_returns,
+    covariance=historical_covariance,
+    risk_aversion=chosen_lambda,
+    max_weight=chosen_max_weight,
+)
+weights = result["weights"]
+```
+
+`nn_predicted_returns` must be a length-8 vector of predicted next-week returns
+in decimal units. `historical_covariance` must be an 8x8 covariance matrix in
+the same stock order and return units.
+
+### Required agreement with Team E
+Before final backtesting, agree on:
+- exact stock order,
+- risk-aversion lambda,
+- maximum weight,
+- covariance estimation window/method,
+- weekly rebalance timing,
+- transaction cost assumptions,
+- whether all strategies are evaluated on identical dates.
+
+### Important caveat
+The initial Team C runner is a training-period model/implementation check.
+It does not perform the final walk-forward test. Team E must generate portfolio
+weights from past data/predictions and apply them only to the next unseen week.

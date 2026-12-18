@@ -1,9 +1,9 @@
 import numpy as np
 import pandas as pd
 
-from team_c.equal_weight import equal_weights, portfolio_returns
-from team_c.optimizer import optimize_portfolio
-from team_c.mean_variance import fit_mean_variance
+from traditional_models.equal_weight import equal_weights, portfolio_returns
+from traditional_models.optimizer import optimize_portfolio
+from traditional_models.mean_variance import fit_mean_variance
 
 
 def test_equal_weights_sum_to_one():

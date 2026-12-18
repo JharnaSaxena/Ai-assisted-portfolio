@@ -1,15 +1,15 @@
 # Stage 4 – Neural network for next-week return prediction (Team D)
 
-Code: [team_d/nn_pipeline.py](../team_d/nn_pipeline.py) (library), [team_d/run_team_d.py](../team_d/run_team_d.py) (runner).
-Data: [src/build_universe.py](../src/build_universe.py) (49-stock training universe).
-Outputs: `team_d/outputs/` (tables, predictions, figures). All returns are in **percent**.
+Code: [neural_network/nn_pipeline.py](../neural_network/nn_pipeline.py) (library), [neural_network/run.py](../neural_network/run.py) (runner).
+Data: [data_pipeline/build_universe.py](../data_pipeline/build_universe.py) (49-stock training universe).
+Outputs: `neural_network/outputs/` (tables, predictions, figures). All returns are in **percent**.
 
 ## 1. How to reproduce
 
 ```
-python src/build_dataset.py --source csv      # 8-stock dataset (Team B)
-python src/build_universe.py --source csv     # 49-stock universe (offline from Data/data_raw_universe)
-python -m team_d.run_team_d                   # ~9 min on a laptop CPU; fixed seeds
+python data_pipeline/build_dataset.py --source csv      # 8-stock dataset (Team B)
+python data_pipeline/build_universe.py --source csv     # 49-stock universe (offline from Data/data_raw_universe)
+python -m neural_network.run                   # ~9 min on a laptop CPU; fixed seeds
 python -m pytest -q tests                     # leakage / correctness checks
 ```
 Drop `--source csv` from `build_universe.py` to re-download from Yahoo Finance.
@@ -40,7 +40,7 @@ Drop `--source csv` from `build_universe.py` to re-download from Yahoo Finance.
 | Ensembling | average of 3 seeds during search, 10 seeds for the final model (Gu et al. also average several networks) |
 | Single vs per-stock model | one pooled model per universe. A per-stock model would have only ~313 training weeks and fits noise |
 
-### Leakage controls (tested in `tests/test_team_d.py`)
+### Leakage controls (tested in `tests/test_neural_network.py`)
 * Chronological splits; the **embargo** drops the last row of train and val because its target week lies in the next split.
 * Scaler and winsorisation limits are fitted on training rows only; cross-sectional ranks use only same-week stocks.
 * The 52-week benchmark and momentum at week t use weeks t−51…t only (test truncates the future and checks equality).
@@ -54,7 +54,7 @@ Drop `--source csv` from `build_universe.py` to re-download from Yahoo Finance.
 3. Retrain the winner with 10 seeds → frozen model for the test period. A **pre-defined** alternative (refit on train+val with the median early-stopping epoch count) is saved as `nn_pred_refit_pct` for a Stage 6 sensitivity check.
 
 **Selected:** `8 stocks · raw target · cross-sectional-rank features · no momentum · (32, 16) · α = 3`.
-All 96 configurations: `team_d/outputs/search_results.csv`.
+All 96 configurations: `neural_network/outputs/search_results.csv`.
 
 ## 5. Results (8 portfolio stocks)
 

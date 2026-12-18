@@ -28,8 +28,8 @@ in both files (checked at the end of the run).
 
 Run
 ---
-    python src/build_universe.py                 # downloads once, then uses the cache in Data/data_raw_universe
-    python src/build_universe.py --source csv    # offline rebuild from the cache
+    python data_pipeline/build_universe.py                 # downloads once, then uses the cache in Data/data_raw_universe
+    python data_pipeline/build_universe.py --source csv    # offline rebuild from the cache
 """
 from __future__ import annotations
 

@@ -18,12 +18,13 @@ What this script does
 
 Run
 ---
-    pip install pandas numpy matplotlib yfinance
-    python build_dataset.py --selftest        # checks the maths against the assessment example
-    python build_dataset.py                   # downloads data, builds everything into ./data_out
+From the repository root:
+    python data_pipeline/build_dataset.py --selftest      # checks the maths against the assessment example
+    python data_pipeline/build_dataset.py                 # builds Data/data_out (uses the cache in Data/data_raw)
+    python data_pipeline/build_dataset.py --refresh       # re-download from Yahoo Finance first
 
-    # No internet / Yahoo blocked? Put daily CSVs in ./data_raw (see README) and run:
-    python build_dataset.py --source csv
+    # No internet / Yahoo blocked? Use only the daily CSVs in Data/data_raw:
+    python data_pipeline/build_dataset.py --source csv
 
 All returns are in PERCENT (e.g. 1.00 means +1.00%), exactly like the assessment brief.
 """
@@ -301,8 +302,8 @@ def selftest() -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--source", choices=["yfinance", "csv"], default="yfinance")
-    ap.add_argument("--raw-dir", default="data_raw", help="folder with (or to cache) the daily CSV files")
-    ap.add_argument("--out-dir", default="data_out")
+    ap.add_argument("--raw-dir", default="Data/data_raw", help="folder with (or to cache) the daily CSV files")
+    ap.add_argument("--out-dir", default="Data/data_out")
     ap.add_argument("--asof", default=DEFAULT_ASOF, help="freeze date; weeks ending after it are ignored")
     ap.add_argument("--refresh", action="store_true", help="re-download even if cached CSVs exist")
     ap.add_argument("--selftest", action="store_true")

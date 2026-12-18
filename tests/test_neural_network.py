@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from team_d.nn_pipeline import (
+from neural_network.nn_pipeline import (
     TARGET, Config, Preprocessor, add_benchmarks, bucket_returns, cs_rank, metrics, weekly_ic,
 )
 
@@ -84,7 +84,7 @@ def test_real_dataset_embargo_and_splits():
     path = Path("Data/data_out_universe/universe_dataset.csv")
     if not path.exists():
         pytest.skip("universe dataset not built")
-    from team_d.nn_pipeline import load_universe
+    from neural_network.nn_pipeline import load_universe
     df = load_universe(str(path))
     for split, end in [("train", "2022-12-31"), ("val", "2024-12-31")]:
         ok = df[(df.split == split) & df.embargo_ok]

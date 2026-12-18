@@ -1,26 +1,26 @@
-# Team B – Data Collection and Processing
+# Stage 2 – Data collection and processing (Team B)
 
-Output of this folder: a clean, documented weekly dataset for the CF End-Term project
+Code: `data_pipeline/` · Outputs: `Data/data_out/`. A clean, documented weekly dataset for the CF End-Term project
 ("AI-Assisted Portfolio Selection Using Neural Networks"), used by Teams C, D and E.
 Project-level overview and team interfaces: [`../README.md`](../README.md).
 
 ## 1. How to run (about 5 minutes)
 
 ```bash
-pip install pandas numpy matplotlib yfinance
-python src/build_dataset.py --selftest   # must print three PASS lines
-python src/build_dataset.py --raw-dir Data/data_raw --out-dir Data/data_out   # builds everything into Data/data_out
+pip install -r requirements.txt
+python data_pipeline/build_dataset.py --selftest   # must print three PASS lines
+python data_pipeline/build_dataset.py              # builds everything into Data/data_out
 ```
 
-Run the commands from the repository root; the script's default `--raw-dir`/`--out-dir` are relative to the
-current directory, so the flags above are what point it at `Data/`.
+Run the commands from the repository root: the default `--raw-dir Data/data_raw` and `--out-dir Data/data_out`
+are relative to it.
 
 - Raw daily files are cached in `Data/data_raw/` the first time, so later runs work offline and give identical
   results. The cache from the frozen run is already there.
 - The data is **frozen at 9 Oct 2026** (`--asof`), so every teammate gets the same file.
 - If Yahoo is blocked or you prefer NSE files: put one daily CSV per stock in `Data/data_raw/`
   (`TCS.csv`, `RELIANCE.csv`, …, `NIFTY50.csv`; columns `Date, Close, Volume`, NSE-style headers also work)
-  and run `python src/build_dataset.py --source csv --raw-dir Data/data_raw --out-dir Data/data_out`.
+  and run `python data_pipeline/build_dataset.py --source csv`.
   **NSE bhavcopy prices are not adjusted** for splits/bonus issues. If you use them, adjust first, or the
   returns around those dates will be wrong.
 - **First thing after the real run: open `Data/data_out/data_quality_report.txt`** and check every week listed under
@@ -87,7 +87,7 @@ Expected rows per stock: 313 train, 104 validation, 91 test (4,064 rows in total
 - On synthetic daily files (holidays, a missing week, mixed date formats, a fake unadjusted split): all weekly prices match an independent recalculation, a hand-computed row matches to 4 decimals, the splits do not overlap, the scaler equals the train-only statistics, and the fake split was flagged.
 - **On the real data (run of 9 Oct 2026):** 4,064 rows kept, 0 rows dropped, 0 weeks carried forward, and exactly
   one week above the 25% flag — MARUTI, week ending 2020-04-10, +32.8%, confirmed against the daily file as a real
-  post-COVID rebound. Rebuilding from the cached daily CSVs reproduces every output file byte for byte.
+  post-COVID rebound. Rebuilding from the cached daily CSVs reproduces every data file exactly (re-checked 18 Dec 2026; only the quality report's `source=` line and the last floating-point digit of the scaler can differ between library versions).
 - **Still open:** an external NSE quote to confirm one price (TCS close on 2026-09-25, ₹2,070.99 in our data).
 
 ## 7. Likely viva questions for Team B
